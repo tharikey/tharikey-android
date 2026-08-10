@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ThariKey</string>
+    <string name="ime_label">ThariKey Thaana</string>
+    <string name="subtype_phonetic">Thaana Phonetic</string>
+    <string name="subtype_typewriter">Thaana Typewriter</string>
+    <string name="subtype_male_latin">Malé Latin</string>
+</resources>

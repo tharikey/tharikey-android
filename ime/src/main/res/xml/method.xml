@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The <input-method> metadata (pointed at by the <service>'s android.view.im meta-data). One <subtype>
+     per Thaana keyboard, bound to the Dhivehi locale. `android:languageTag="dv"` is the modern BCP-47 form
+     (API 24+); the scheme travels in imeSubtypeExtraValue and is read in onCurrentInputMethodSubtypeChanged.
+     Add a subtype per shipped layout (phonetic, typewriter, …). -->
+<input-method xmlns:android="http://schemas.android.com/apk/res/android"
+    android:settingsActivity="com.tharikey.ui.SettingsActivity"
+    android:supportsSwitchingToNextInputMethod="true">
+
+    <subtype
+        android:name="@string/subtype_phonetic"
+        android:languageTag="dv"
+        android:imeSubtypeLocale="dv"
+        android:imeSubtypeMode="keyboard"
+        android:imeSubtypeExtraValue="scheme=phonetic-mobile" />
+
+    <subtype
+        android:name="@string/subtype_typewriter"
+        android:languageTag="dv"
+        android:imeSubtypeLocale="dv"
+        android:imeSubtypeMode="keyboard"
+        android:imeSubtypeExtraValue="scheme=typewriter" />
+
+    <subtype
+        android:name="@string/subtype_male_latin"
+        android:languageTag="dv"
+        android:imeSubtypeLocale="dv"
+        android:imeSubtypeMode="keyboard"
+        android:imeSubtypeExtraValue="scheme=male-latin" />
+</input-method>

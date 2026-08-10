@@ -1,0 +1,336 @@
+# Thaana Phonetic — mobile.
+#
+# Android-only scheme, registered at runtime from this asset (never ships to the desktop/wasm bindings).
+# This is the mobile keyboard's layout + behaviour, and the home for any mobile-specific tweaks.
+#
+# DERIVED FROM crates/tharikey-core/schemes/phonetic.toml — the base/shift/opt/shift_opt layers below are
+# copied verbatim from it (keep them in sync if phonetic changes). It is intentionally standalone (not
+# `base = "phonetic"`) so it can own ONE clean, correctly-labelled double-tap option covering long vowels
+# AND accented consonants (an inherited scheme's sequence set can't be replaced, only appended to).
+#
+# Mobile difference vs desktop phonetic: **double-tap-for-shift is ON by default** and extended to
+# consonants — tap a key twice to get its shift-layer letter (long vowels a a → ާ, accented consonants
+# t t → ޓ, s s → ށ, …), so you rarely reach for Shift. This is the Folhuvaiy typing model; it makes
+# everyday Dhivehi faster. Toggle it off in Settings if you type a lot of bare doubled consonants.
+
+[meta]
+id = "phonetic-mobile"
+name = "Thaana Phonetic"
+description = "The phonetic layout, tuned for touch — double-tap for shift letters."
+base = "thaana-common"   # shared transforms (bracket flip, smart quotes, rufiyaa). The mobile app HIDES the
+                         # rufiyaa toggle (SettingsActivity.HIDDEN_OPTIONS) — it's inert on touch (dedicated
+                         # rufiyaa key on the symbol page), same as it does for the typewriter scheme.
+input = "keys"
+output = "thaana"
+reversible = false
+version = "1.0"
+
+# --- layers: copied from phonetic.toml ---
+[layers.base]
+a = "ަ"
+s = "ސ"
+d = "ދ"
+f = "ފ"
+h = "ހ"
+g = "ގ"
+z = "ޒ"
+c = "ޗ"
+v = "ވ"
+b = "ބ"
+q = "ް"
+w = "އ"
+e = "ެ"
+r = "ރ"
+y = "ޔ"
+t = "ތ"
+o = "ޮ"
+u = "ު"
+i = "ި"
+p = "ޕ"
+l = "ލ"
+j = "ޖ"
+k = "ކ"
+n = "ނ"
+m = "މ"
+x = "ޱ"
+";" = "؛"
+"," = "،"
+"'" = "'"
+"[" = "["
+"]" = "]"
+
+[layers.shift]
+a = "ާ"
+s = "ށ"
+d = "ޑ"
+f = "ﷲ"
+h = "ޙ"
+g = "ޣ"
+z = "ޡ"
+x = "ޘ"
+c = "ޝ"
+v = "ޥ"
+b = "ޞ"
+q = "ޤ"
+w = "ޢ"
+e = "ޭ"
+r = "ޜ"
+y = "ޠ"
+t = "ޓ"
+o = "ޯ"
+u = "ޫ"
+i = "ީ"
+l = "ޅ"
+j = "ޛ"
+k = "ޚ"
+n = "ޏ"
+m = "ޟ"
+"/" = "؟"
+"'" = "\""
+"[" = "{"
+"]" = "}"
+"9" = "("
+"0" = ")"
+"4" = "$"
+
+[layers.opt]
+q = "ْ"
+w = "ا"
+e = "ء"
+r = "ر"
+t = "ت"
+y = "ي"
+u = "ُ"
+i = "ِ"
+o = "أ"
+p = "ّ"
+a = "َ"
+s = "س"
+d = "د"
+f = "ف"
+g = "غ"
+h = "ه"
+j = "ج"
+k = "ك"
+l = "ل"
+z = "ظ"
+x = "ط"
+c = "ث"
+v = "و"
+b = "ب"
+n = "ن"
+m = "م"
+
+[layers.shift_opt]
+q = "ق"
+w = "ع"
+e = "ئ"
+r = "ز"
+t = "ة"
+y = "ى"
+u = "ٌ"
+i = "ٍ"
+o = "آ"
+p = "﷽"
+a = "ً"
+s = "ش"
+f = "ذ"
+h = "ح"
+j = "ض"
+k = "خ"
+v = "ؤ"
+b = "ش"
+n = "ص"
+"-" = "ﷺ"
+"=" = "ﷻ"
+
+[variants]
+"4" = ["$", "€"]
+
+# --- Double-tap for shift letters (mobile default ON). One option; the first rule carries the label.
+#     Long vowels + accented consonants. Tap a key twice → its shift-layer letter (reach-back replace). ---
+[[sequence]]
+name = "double-tap-shift"
+label = "Double-tap for shift letters"
+description = "Tap a key twice to type its shift form — long vowels (a a → ާ) and accented consonants (t t → ޓ), instead of reaching for Shift."
+desc = "a a -> AABAAFILI"
+match = "a a"
+emit = "ާ"
+optional = true
+default = true
+
+[[sequence]]
+name = "double-tap-shift"
+desc = "e e -> EYBEYFILI"
+match = "e e"
+emit = "ޭ"
+optional = true
+default = true
+
+[[sequence]]
+name = "double-tap-shift"
+desc = "i i -> EEBEEFILI"
+match = "i i"
+emit = "ީ"
+optional = true
+default = true
+
+[[sequence]]
+name = "double-tap-shift"
+desc = "o o -> OABOAFILI"
+match = "o o"
+emit = "ޯ"
+optional = true
+default = true
+
+[[sequence]]
+name = "double-tap-shift"
+desc = "u u -> OOBOOFILI"
+match = "u u"
+emit = "ޫ"
+optional = true
+default = true
+
+[[sequence]]
+name = "double-tap-shift"
+desc = "s s -> SHAVIYANI"
+match = "s s"
+emit = "ށ"
+optional = true
+default = true
+
+[[sequence]]
+name = "double-tap-shift"
+desc = "d d -> DAVIYANI"
+match = "d d"
+emit = "ޑ"
+optional = true
+default = true
+
+[[sequence]]
+name = "double-tap-shift"
+desc = "h h -> HHAA"
+match = "h h"
+emit = "ޙ"
+optional = true
+default = true
+
+[[sequence]]
+name = "double-tap-shift"
+desc = "g g -> GHAINU"
+match = "g g"
+emit = "ޣ"
+optional = true
+default = true
+
+[[sequence]]
+name = "double-tap-shift"
+desc = "z z -> ZO"
+match = "z z"
+emit = "ޡ"
+optional = true
+default = true
+
+[[sequence]]
+name = "double-tap-shift"
+desc = "x x -> TTAA"
+match = "x x"
+emit = "ޘ"
+optional = true
+default = true
+
+[[sequence]]
+name = "double-tap-shift"
+desc = "c c -> SHEENU"
+match = "c c"
+emit = "ޝ"
+optional = true
+default = true
+
+[[sequence]]
+name = "double-tap-shift"
+desc = "v v -> WAAVU"
+match = "v v"
+emit = "ޥ"
+optional = true
+default = true
+
+[[sequence]]
+name = "double-tap-shift"
+desc = "b b -> SAADHU"
+match = "b b"
+emit = "ޞ"
+optional = true
+default = true
+
+[[sequence]]
+name = "double-tap-shift"
+desc = "w w -> AINU"
+match = "w w"
+emit = "ޢ"
+optional = true
+default = true
+
+[[sequence]]
+name = "double-tap-shift"
+desc = "r r -> ZAA"
+match = "r r"
+emit = "ޜ"
+optional = true
+default = true
+
+[[sequence]]
+name = "double-tap-shift"
+desc = "y y -> TO"
+match = "y y"
+emit = "ޠ"
+optional = true
+default = true
+
+[[sequence]]
+name = "double-tap-shift"
+desc = "t t -> TAVIYANI"
+match = "t t"
+emit = "ޓ"
+optional = true
+default = true
+
+[[sequence]]
+name = "double-tap-shift"
+desc = "l l -> LHAVIYANI"
+match = "l l"
+emit = "ޅ"
+optional = true
+default = true
+
+[[sequence]]
+name = "double-tap-shift"
+desc = "j j -> THAALU"
+match = "j j"
+emit = "ޛ"
+optional = true
+default = true
+
+[[sequence]]
+name = "double-tap-shift"
+desc = "k k -> KHAA"
+match = "k k"
+emit = "ޚ"
+optional = true
+default = true
+
+[[sequence]]
+name = "double-tap-shift"
+desc = "n n -> GNAVIYANI"
+match = "n n"
+emit = "ޏ"
+optional = true
+default = true
+
+[[sequence]]
+name = "double-tap-shift"
+desc = "m m -> DAADHU"
+match = "m m"
+emit = "ޟ"
+optional = true
+default = true

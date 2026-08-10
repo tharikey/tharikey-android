@@ -1,0 +1,66 @@
+# Rust (jni/)
+/jni/target
+**/target
+
+# Cross-built .so — produced by scripts/build-jni.sh (cargo-ndk). Commit them for a reproducible app
+# build, OR gitignore and build in CI; pick one. Defaulting to gitignore (build step owns them).
+/engine/src/main/jniLibs/
+
+# Android / Gradle
+.gradle/
+**/build/
+# AGP writes the release variant's artifacts to <module>/release/ (signed APK, output-metadata.json,
+# baseline profiles) — build output, not source. (The APK is also caught by *.apk below.)
+**/release/
+# .kotlin/ is the Kotlin 2.x compiler session dir; .cxx/ and .externalNativeBuild/ are native
+# build intermediates; captures/ is Studio profiler output.
+.kotlin/
+.cxx/
+.externalNativeBuild/
+captures/
+*.hprof
+
+# Keep the wrapper itself — it's how the build is reproducible.
+!gradle/wrapper/gradle-wrapper.jar
+!gradle/wrapper/gradle-wrapper.properties
+
+# Machine-specific SDK path (sdk.dir=~/Documents/android-sdk)
+local.properties
+
+# Build outputs
+*.apk
+*.aab
+*.aar
+*.ap_
+*.dex
+
+# Signing material and secrets — never commit these.
+*.keystore
+*.jks
+*.p12
+*.pem
+keystore.properties
+secrets.properties
+.env
+.env.*
+
+# IDE (JetBrains)
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+
+# Claude Code — machine-local overrides only; .claude/ itself is shared.
+.claude/settings.local.json
+
+# Logs / temp
+*.log
+*.tmp
+*.temp
+
+# macOS
+.DS_Store
+._*
+.Spotlight-V100
+.Trashes

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- App window chrome (light). The UI itself is Compose (TharikeyTheme handles colours + day/night);
+     this theme only governs the window: NO action bar (Compose owns the header), and transparent system
+     bars so enableEdgeToEdge() + systemBarsPadding() control the insets. Without an explicit theme the
+     platform default adds an ActionBar (seen on API 33) that the content scrolls under. -->
+<resources>
+    <style name="Theme.ThariKey" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowBackground">@android:color/white</item>
+    </style>
+</resources>

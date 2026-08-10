@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- App window chrome (dark) — see values/themes.xml. Dark parent + dark window background so there's no
+     light flash before Compose paints. -->
+<resources>
+    <style name="Theme.ThariKey" parent="android:Theme.Material.NoActionBar">
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowBackground">#FF1D1F20</item>
+    </style>
+</resources>
